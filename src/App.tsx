@@ -134,13 +134,10 @@ export function App() {
             ) : (
               eventManager.eventTypes.map(event => {
                 const isChanged = eventManager.changedEvents.has(event.id);
-                console.log(`🎨 Rendering EventCard ${event.id}: isChanged=${isChanged}, changedEvents.size=${eventManager.changedEvents.size}, changedEvents:`, Array.from(eventManager.changedEvents));
                 
                 // Force DOM update log
                 if (isChanged) {
-                  console.log(`🔴 Event ${event.id} should show ENABLED Save/Reset buttons`);
                 } else {
-                  console.log(`⚪ Event ${event.id} should show DISABLED Save/Reset buttons`);
                 }
                 
                 return (
@@ -192,7 +189,6 @@ interface EventCardProps {
 
 function EventCard({ event, isSelected, isChanged, isExpanded, settings, onToggleSelect, onToggleExpand, onUpdateField, onSave, onReset }: EventCardProps) {
   // Enhanced logging for button state verification
-  console.log(`🎯 EventCard render for event ${event.id}: isChanged=${isChanged}, should render buttons as ${isChanged ? 'ENABLED' : 'DISABLED'}`);
   
   // Generate unique keys to force re-rendering when isChanged state changes
   const saveButtonKey = `save-${event.id}-${isChanged}-${Date.now()}`;
@@ -253,7 +249,6 @@ function EventCard({ event, isSelected, isChanged, isExpanded, settings, onToggl
             key={saveButtonKey} // Force complete re-render with timestamp
             onClick={(e) => {
               e.stopPropagation();
-              console.log(`💾 Save button clicked: eventId=${event.id}, isChanged=${isChanged}, disabled=${!isChanged}`);
               onSave(event.id);
             }}
             disabled={!isChanged}
@@ -275,7 +270,6 @@ function EventCard({ event, isSelected, isChanged, isExpanded, settings, onToggl
             key={resetButtonKey} // Force complete re-render with timestamp
             onClick={(e) => {
               e.stopPropagation();
-              console.log(`🔄 Reset button clicked: eventId=${event.id}, isChanged=${isChanged}, disabled=${!isChanged}`);
               onReset(event.id);
             }}
             disabled={!isChanged}

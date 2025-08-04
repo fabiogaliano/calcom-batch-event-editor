@@ -19,7 +19,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                 type="text"
                 value={event.title}
                 onChange={(e) => {
-                  console.log(`⌨️ Input onChange fired: eventId=${event.id}, field=title, value="${e.target.value}"`);
                   onUpdateField(event.id, 'title', e.target.value);
                 }}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
@@ -33,7 +32,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                 type="text"
                 value={event.slug}
                 onChange={(e) => {
-                  console.log(`⌨️ Input onChange fired: eventId=${event.id}, field=slug, value="${e.target.value}"`);
                   onUpdateField(event.id, 'slug', e.target.value);
                 }}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
@@ -46,7 +44,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
               <textarea
                 value={event.description || ''}
                 onChange={(e) => {
-                  console.log(`⌨️ Textarea onChange fired: eventId=${event.id}, field=description, value="${e.target.value}"`);
                   onUpdateField(event.id, 'description', e.target.value);
                 }}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none h-20 resize-none"
@@ -61,7 +58,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.lengthInMinutes}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=lengthInMinutes, value="${e.target.value}"`);
                     onUpdateField(event.id, 'lengthInMinutes', e.target.value);
                   }}
                   min="5"
@@ -78,7 +74,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                 type="color"
                 value={event.color || '#000000'}
                 onChange={(e) => {
-                  console.log(`⌨️ Color input onChange fired: eventId=${event.id}, field=color, value="${e.target.value}"`);
                   onUpdateField(event.id, 'color', e.target.value);
                 }}
                 className="w-16 h-10 px-1 py-1 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
@@ -105,7 +100,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.beforeEventBuffer || ''}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=beforeEventBuffer, value="${e.target.value}"`);
                     onUpdateField(event.id, 'beforeEventBuffer', e.target.value);
                   }}
                   min="0"
@@ -127,7 +121,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.afterEventBuffer || ''}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=afterEventBuffer, value="${e.target.value}"`);
                     onUpdateField(event.id, 'afterEventBuffer', e.target.value);
                   }}
                   min="0"
@@ -149,7 +142,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.minimumBookingNotice || ''}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=minimumBookingNotice, value="${e.target.value}"`);
                     onUpdateField(event.id, 'minimumBookingNotice', e.target.value);
                   }}
                   min="0"
@@ -171,7 +163,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.slotInterval || ''}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=slotInterval, value="${e.target.value}"`);
                     onUpdateField(event.id, 'slotInterval', e.target.value);
                   }}
                   min="5"
@@ -193,7 +184,6 @@ export function EventFormFields({ event, onUpdateField, settings }: EventFormFie
                   type="number"
                   value={event.offsetStart || ''}
                   onChange={(e) => {
-                    console.log(`⌨️ Number input onChange fired: eventId=${event.id}, field=offsetStart, value="${e.target.value}"`);
                     onUpdateField(event.id, 'offsetStart', e.target.value);
                   }}
                   min="0"

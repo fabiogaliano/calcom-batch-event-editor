@@ -1,7 +1,14 @@
 {
-  "name": "bun-react-template",
-  "version": "0.1.0",
-  "private": true,
+  "name": "calcom-event-manager",
+  "version": "1.0.0",
+  "description": "A web application for managing Cal.com event types with both individual and batch operations",
+  "keywords": ["cal.com", "event-management", "bun", "preact", "tailwindcss"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/calcom-event-manager.git"
+  },
+  "author": "Your Name",
+  "license": "MIT",
   "type": "module",
   "main": "src/index.tsx",
   "module": "src/index.tsx",

@@ -32,3 +32,20 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# OS generated files
+Thumbs.db
+*.tmp
+*.temp
+
+# Editor and IDE files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock

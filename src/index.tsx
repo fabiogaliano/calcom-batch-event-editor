@@ -56,7 +56,6 @@ const server = serve({
       }
       
       const calcomUrl = `${baseUrl}${calcomPath}${url.search}`;
-      console.log(`Proxying: ${url.pathname} -> ${calcomUrl}`);
       
       if (!process.env.CALCOM_API_KEY) {
         return Response.json(

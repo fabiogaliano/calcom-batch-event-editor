@@ -60,17 +60,14 @@ export function useEventManager(
   };
 
   const updateEventField = (eventId: number, field: string, value: any) => {
-    console.log(`🔍 updateEventField called: eventId=${eventId}, field=${field}, value="${value}"`);
     
     const eventIndex = eventTypes.findIndex(e => e.id === eventId);
     if (eventIndex === -1) {
-      console.log(`❌ Event ${eventId} not found in eventTypes`);
       return;
     }
     
     // Use the validator to process the field value
     const processedValue = EventFieldValidator.validateAndProcessField(field, value);
-    console.log(`🔄 Processed value: "${processedValue}"`);
     
     // Update the event data
     const newEventTypes = [...eventTypes];
@@ -91,39 +88,30 @@ export function useEventManager(
       if (Object.keys(updatePayload).length === 0) {
         // No actual changes - remove from changed events
         newChangedEvents.delete(eventId);
-        console.log(`🔄 No changes detected for event ${eventId} - removing from changed events`);
       } else {
         // Has actual changes - add to changed events
         newChangedEvents.add(eventId);
-        console.log(`✅ Changes detected for event ${eventId} - adding to changed events`);
       }
     }
     
-    console.log(`📝 About to apply FORCED SYNCHRONOUS state updates for event ${eventId}`);
-    console.log(`🎯 Expected button state: isChanged=${newChangedEvents.has(eventId)} -> buttons should be ${newChangedEvents.has(eventId) ? 'ENABLED' : 'DISABLED'}`);
     
     // CRITICAL: Force synchronous state updates with functional setters to bypass React batching
     setEventTypes((prevEventTypes) => {
-      console.log(`🔄 setEventTypes functional update executed for event ${eventId}`);
       return newEventTypes;
     });
     
     setChangedEvents((prevChangedEvents) => {
-      console.log(`🔄 setChangedEvents functional update executed for event ${eventId}, new size: ${newChangedEvents.size}`);
       return newChangedEvents;
     });
     
     // Force immediate DOM synchronization using requestAnimationFrame for better timing than setTimeout
     requestAnimationFrame(() => {
-      console.log(`🚀 DOM synchronization frame for event ${eventId}, final isChanged: ${newChangedEvents.has(eventId)}`);
       
       // Additional forced DOM flush with setTimeout as fallback
       setTimeout(() => {
-        console.log(`🔥 Secondary DOM flush for event ${eventId} - ensuring UI reactivity`);
       }, 0);
     });
     
-    console.log(`✅ updateEventField completed for event ${eventId} with forced synchronous updates`);
   };
 
   const saveEvent = async (eventId: number) => {
