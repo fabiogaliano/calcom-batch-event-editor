@@ -24,6 +24,11 @@ export class CalcomApiService {
   }
 
   async getEventTypes(username?: string): Promise<CalcomEventType[]> {
+    // DEMO MODE: Return fake data for screenshots
+    if (process.env.NODE_ENV === 'demo' || username === 'demo') {
+      return this.getFakeEventTypes();
+    }
+
     try {
       const url = username 
         ? `${this.baseUrl}/event-types?username=${username}`
@@ -41,6 +46,89 @@ export class CalcomApiService {
       console.error('Error loading events:', error);
       throw error;
     }
+  }
+
+  private getFakeEventTypes(): CalcomEventType[] {
+    return [
+      {
+        id: 1001,
+        title: "Team Meeting",
+        slug: "team-meeting",
+        lengthInMinutes: 30,
+        description: "Regular team sync meeting",
+        price: 0,
+        color: "#3B82F6",
+        beforeEventBuffer: 5,
+        afterEventBuffer: 5,
+        minimumBookingNotice: 1440,
+        slotInterval: 30
+      },
+      {
+        id: 1002,
+        title: "Product Demo",
+        slug: "product-demo",
+        lengthInMinutes: 45,
+        description: "Product demonstration for potential clients",
+        price: 0,
+        color: "#10B981",
+        beforeEventBuffer: 10,
+        afterEventBuffer: 10,
+        minimumBookingNotice: 2880,
+        slotInterval: 15
+      },
+      {
+        id: 1003,
+        title: "Consultation Call",
+        slug: "consultation",
+        lengthInMinutes: 60,
+        description: "One-on-one consultation session",
+        price: 15000, // $150.00
+        color: "#F59E0B",
+        beforeEventBuffer: 15,
+        afterEventBuffer: 15,
+        minimumBookingNotice: 1440,
+        slotInterval: 30
+      },
+      {
+        id: 1004,
+        title: "Technical Interview",
+        slug: "tech-interview",
+        lengthInMinutes: 90,
+        description: "Technical screening interview",
+        price: 0,
+        color: "#EF4444",
+        beforeEventBuffer: 0,
+        afterEventBuffer: 0,
+        minimumBookingNotice: 4320,
+        slotInterval: 60
+      },
+      {
+        id: 1005,
+        title: "Workshop Session",
+        slug: "workshop",
+        lengthInMinutes: 120,
+        description: "Interactive workshop session",
+        price: 5000, // $50.00
+        color: "#8B5CF6",
+        beforeEventBuffer: 5,
+        afterEventBuffer: 10,
+        minimumBookingNotice: 2880,
+        slotInterval: 30
+      },
+      {
+        id: 1006,
+        title: "Quick Chat",
+        slug: "quick-chat",
+        lengthInMinutes: 15,
+        description: "Brief discussion or check-in",
+        price: 0,
+        color: "#06B6D4",
+        beforeEventBuffer: 0,
+        afterEventBuffer: 5,
+        minimumBookingNotice: 720,
+        slotInterval: 15
+      }
+    ];
   }
 
   async updateEventType(eventId: number, updateData: Partial<CalcomEventType>): Promise<void> {

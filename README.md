@@ -4,6 +4,10 @@ Cal.com doesn't have batch editing, so I built this for myself. Sharing it in ca
 
 Lets you edit multiple Cal.com event types at once instead of clicking through each one individually. Also allows individual editing that's faster than Cal.com's interface.
 
+## Screenshot
+
+![Cal.com Batch Event Editor](screenshot.png)
+
 ## Features
 
 - **Individual Event Management**: Edit single event types with real-time change tracking
