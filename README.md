@@ -69,7 +69,7 @@ Required:
 
 Optional:
 
-- `CALCOM_API_URL`: Cal.com API base URL (defaults to `https://api.cal.com`)
+- `CALCOM_API_URL`: Update Cal.com API base URL if outdated (defaults to `https://api.cal.com/v2`)
 
 ## Usage
 
