@@ -53,11 +53,13 @@ Create a `.env` file in the root directory with the following variables:
 ```env
 CALCOM_API_KEY=cal_your_api_key_here
 CALCOM_API_URL=https://api.cal.com
+CALCOM_USERNAME=your-cal-username
 ```
 
 Required:
 
 - `CALCOM_API_KEY`: Your Cal.com API key (get it from [Cal.com Dashboard](https://app.cal.com/settings/developer))
+- `CALCOM_USERNAME`: Your Cal.com username (required to fetch your event types and for preview links)
 
 Optional:
 

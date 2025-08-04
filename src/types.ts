@@ -30,6 +30,7 @@ export interface CalcomEventType {
 export interface Config {
   apiUrl: string;
   hasApiKey: boolean;
+  username: string;
 }
 
 export interface StatusMessage {

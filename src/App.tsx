@@ -14,11 +14,10 @@ import { calcomApiService } from './services/calcomApiService';
 import { EventUpdateDataBuilder } from './utils/eventUpdateBuilder';
 
 export function App() {
-  const [config, setConfig] = useState<Config>({ apiUrl: '', hasApiKey: false });
+  const [config, setConfig] = useState<Config>({ apiUrl: '', hasApiKey: false, username: '' });
   const [mounted, setMounted] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  // Use custom hooks for state management
   const { statusMessages, showStatus, removeStatus } = useStatusNotifications();
   const eventManager = useEventManager(config, showStatus);
   const selectionManager = useSelectionManager();
@@ -48,11 +47,6 @@ export function App() {
       eventManager.loadEvents();
     }
   }, [mounted, config.hasApiKey]);
-
-
-
-
-
 
 
   const handleUpdateSelectedEvents = async () => {
@@ -134,12 +128,12 @@ export function App() {
             ) : (
               eventManager.eventTypes.map(event => {
                 const isChanged = eventManager.changedEvents.has(event.id);
-                
+
                 // Force DOM update log
                 if (isChanged) {
                 } else {
                 }
-                
+
                 return (
                   <EventCard
                     key={event.id}
@@ -148,6 +142,7 @@ export function App() {
                     isChanged={isChanged}
                     isExpanded={selectionManager.isEventExpanded(event.id)}
                     settings={settings}
+                    config={config}
                     onToggleSelect={() => selectionManager.toggleEventSelection(event.id)}
                     onToggleExpand={() => selectionManager.toggleEventExpansion(event.id)}
                     onUpdateField={eventManager.updateEventField}
@@ -180,6 +175,7 @@ interface EventCardProps {
   isChanged: boolean;
   isExpanded: boolean;
   settings: AppSettings;
+  config: Config;
   onToggleSelect: () => void;
   onToggleExpand: () => void;
   onUpdateField: (eventId: number, field: string, value: any) => void;
@@ -187,13 +183,13 @@ interface EventCardProps {
   onReset: (eventId: number) => void;
 }
 
-function EventCard({ event, isSelected, isChanged, isExpanded, settings, onToggleSelect, onToggleExpand, onUpdateField, onSave, onReset }: EventCardProps) {
+function EventCard({ event, isSelected, isChanged, isExpanded, settings, config, onToggleSelect, onToggleExpand, onUpdateField, onSave, onReset }: EventCardProps) {
   // Enhanced logging for button state verification
-  
+
   // Generate unique keys to force re-rendering when isChanged state changes
   const saveButtonKey = `save-${event.id}-${isChanged}-${Date.now()}`;
   const resetButtonKey = `reset-${event.id}-${isChanged}-${Date.now()}`;
-  
+
   return (
     <div
       className={`
@@ -221,18 +217,23 @@ function EventCard({ event, isSelected, isChanged, isExpanded, settings, onToggl
           <div>
             <h3 className="text-lg font-semibold text-gray-900">{event.title}</h3>
             <p className="text-sm text-gray-500">
-              ID: <span className="font-mono">{event.id}</span> • {event.lengthInMinutes}min • €{(event?.price ?? 0) / 100} • {' '}
-              <a 
-                href={`https://cal.com/your-username/${event.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-500 hover:text-gray-700 text-xs"
-                title="Preview booking page"
-              >
-                preview
-              </a>
+              ID: <span className="font-mono">{event.id}</span> • {event.lengthInMinutes}min • €{(event?.price ?? 0) / 100}
+              {config.username && (
+                <>
+                  {' • '}
+                  <a
+                    href={`https://cal.com/${config.username}/${event.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-500 hover:text-gray-700 text-xs"
+                    title="Preview booking page"
+                  >
+                    preview
+                  </a>
+                </>
+              )}
               {' • '}
-              <a 
+              <a
                 href={`https://app.cal.com/event-types/${event.id}?tabName=setup`}
                 target="_blank"
                 rel="noopener noreferrer"

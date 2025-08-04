@@ -35,11 +35,16 @@ export function useEventManager(
       return;
     }
 
+    if (!config.username) {
+      showStatus('Username not configured. Please set CALCOM_USERNAME environment variable.', 'error');
+      return;
+    }
+
     setIsLoadingEvents(true);
     showStatus('Loading events...', 'loading');
     
     try {
-      const events = await calcomApiService.getEventTypes();
+      const events = await calcomApiService.getEventTypes(config.username);
       setEventTypes(events);
       
       // Store original data for comparison

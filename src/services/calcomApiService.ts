@@ -23,9 +23,12 @@ export class CalcomApiService {
     }
   }
 
-  async getEventTypes(username: string = 'your-username'): Promise<CalcomEventType[]> {
+  async getEventTypes(username?: string): Promise<CalcomEventType[]> {
     try {
-      const response = await fetch(`${this.baseUrl}/event-types?username=${username}`);
+      const url = username 
+        ? `${this.baseUrl}/event-types?username=${username}`
+        : `${this.baseUrl}/event-types`;
+      const response = await fetch(url);
       
       if (!response.ok) {
         const errorData = await response.json();

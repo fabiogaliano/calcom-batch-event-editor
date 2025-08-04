@@ -40,6 +40,7 @@ const server = serve({
       return Response.json({
         apiUrl: process.env.CALCOM_API_URL || "https://api.cal.com/v2",
         hasApiKey: !!process.env.CALCOM_API_KEY,
+        username: process.env.CALCOM_USERNAME || "",
       });
     },
 
